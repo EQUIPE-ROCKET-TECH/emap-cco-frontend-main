@@ -3185,39 +3185,6 @@ function atualizarCabecalhoAreaPrimaria(fluxo) {
   if (subtituloEl) subtituloEl.textContent = selecionado.subtitulo;
 }
 
-function atualizarBotoesModalAreaPrimaria(fluxo) {
-  const fluxoNorm = normalizarFluxoOperacional(fluxo);
-  const botoes = document.querySelectorAll("#bloco-area-primaria [data-area-modal]");
-  botoes.forEach(btn => {
-    const modalBtn = normalizarFluxoOperacional(btn.getAttribute("data-area-modal"));
-    const ativo = modalBtn === fluxoNorm;
-    btn.classList.toggle("fluxo-aba-btn--ativo", ativo);
-    btn.setAttribute("aria-selected", ativo ? "true" : "false");
-  });
-}
-
-function configurarSeletorModalAreaPrimaria() {
-  const container = document.getElementById("bloco-area-primaria");
-  if (!container) return;
-
-  if (!container.dataset.modalSeletorInicializado) {
-    container.dataset.modalSeletorInicializado = "true";
-    const botoes = container.querySelectorAll("[data-area-modal]");
-    botoes.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const targetModal = btn.getAttribute("data-area-modal");
-        if (!targetModal) return;
-
-        fluxoOperacionalAtivo = normalizarFluxoOperacional(targetModal);
-        atualizarBotoesModalAreaPrimaria(fluxoOperacionalAtivo);
-        renderizarCardsAreaPrimaria(ultimasEtapasAPI, { animarTransicao: true });
-      });
-    });
-  }
-
-  atualizarBotoesModalAreaPrimaria(fluxoOperacionalAtivo);
-}
-
 function normalizarStatusAreaPrimaria(status) {
   const norm = normalizarTexto(status).toUpperCase();
   if (norm.includes("CRITIC")) return "CRITICO";
@@ -3445,11 +3412,8 @@ function renderizarCardsAreaPrimaria(listaEtapas, opcoes = {}) {
   const gradeEsteira = document.querySelector(".grade-esteira");
   if (!gradeEsteira) return;
 
-  configurarSeletorModalAreaPrimaria();
-
   const fluxoAtual = normalizarFluxoOperacional(fluxoOperacionalAtivo);
   atualizarCabecalhoAreaPrimaria(fluxoAtual);
-  atualizarBotoesModalAreaPrimaria(fluxoAtual);
 
   const todosVeiculos = typeof obterFonteVeiculosCompleta === "function" ? obterFonteVeiculosCompleta() : [];
 

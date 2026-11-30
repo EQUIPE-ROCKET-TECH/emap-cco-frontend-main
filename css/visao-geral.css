@@ -1321,21 +1321,11 @@ body.tema--escuro .modal-historico-edicao__obs,
     color: var(--cor-texto-secundario);
 }
 
-.area-primaria__abas {
-    margin-top: 10px;
-}
-
 @media (max-width: 900px) {
     .area-primaria__cabecalho {
         flex-direction: column;
         align-items: flex-start;
         gap: 10px;
-    }
-
-    .area-primaria__abas {
-        margin-top: 0;
-        width: 100%;
-        justify-content: flex-start;
     }
 }
 
